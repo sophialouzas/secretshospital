@@ -1,0 +1,444 @@
+```
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secrets Hospital - Painel de Chamadas</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --pink: #d98ca8;
+      --pink-dark: #b96888;
+      --pink-light: #f6dce6;
+      --gold: #c9a66b;
+      --gold-light: #ead6b2;
+      --black: #21171c;
+      --black-soft: #382831;
+      --white: #fffafb;
+      --cream: #faf3f4;
+      --text: #49363f;
+      --muted: #c5aeb8;
+      --border: rgba(201,166,107,.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(217,140,168,.18), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(201,166,107,.12), transparent 35%),
+        linear-gradient(135deg, #49313d, #21171c 75%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 2vh 2.5vw;
+    }
+
+    .tv-container {
+      display: flex;
+      width: 95vw;
+      height: 90vh;
+      gap: 18px;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      width: 35%;
+      gap: 18px;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      width: 65%;
+      gap: 18px;
+    }
+
+    .box {
+      position: relative;
+      background: linear-gradient(145deg, #fffafb, #f8eaf0);
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow:
+        0 12px 35px rgba(0,0,0,.22),
+        inset 0 0 0 5px rgba(201,166,107,.08);
+      overflow: hidden;
+    }
+
+    .box::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,166,107,.22);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .box-title {
+      position: relative;
+      z-index: 1;
+      color: var(--pink-dark);
+      font-size: 2.2vw;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    /* PAINEL ESQUERDO - LOCAL */
+
+    .local-box {
+      flex: 1;
+      background: linear-gradient(145deg, #fffafb, #f5dce6);
+    }
+
+    .local-number {
+      position: relative;
+      z-index: 1;
+      color: var(--black);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9vw;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 2px 3px 0 rgba(201,166,107,.25);
+    }
+
+    .local-type {
+      position: relative;
+      z-index: 1;
+      color: var(--black-soft);
+      font-size: 1.8vw;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    /* HISTÓRICO */
+
+    .history-box {
+      flex: 1;
+      justify-content: flex-start;
+      align-items: flex-start;
+      background: linear-gradient(145deg, #fffafb, #f9f0f3);
+    }
+
+    .history-box .box-title {
+      font-size: 1.5vw;
+      align-self: center;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    #history-list {
+      position: relative;
+      z-index: 1;
+      list-style: none;
+      width: 100%;
+      color: var(--black-soft);
+      font-size: 1.25vw;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    #history-list li {
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(201,166,107,.35);
+      padding: 0 0 10px 8px;
+      line-height: 1.5;
+    }
+
+    #history-list li::before {
+      content: "✦";
+      color: var(--gold);
+      margin-right: 9px;
+    }
+
+    /* PAINEL DIREITO - PACIENTE */
+
+    .patient-box {
+      flex: 3;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(217,140,168,.17), transparent 55%),
+        linear-gradient(145deg, #fffafb, #f8eaf0);
+    }
+
+    .patient-box .box-title {
+      font-size: 2.5vw;
+      letter-spacing: 4px;
+      margin-bottom: 28px;
+    }
+
+    .patient-name {
+      position: relative;
+      z-index: 1;
+      color: var(--black);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6.5vw;
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: break-word;
+      text-shadow: 2px 3px 0 rgba(217,140,168,.18);
+    }
+
+    /* LOGOMARCA */
+
+    .logo-box {
+      flex: 1;
+      background: linear-gradient(110deg, #382831, #21171c);
+      border-color: var(--gold);
+    }
+
+    .logo-box::before {
+      border-color: rgba(201,166,107,.25);
+    }
+
+    .logo-text {
+      position: relative;
+      z-index: 1;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5vw;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(217,140,168,.2);
+    }
+
+    /* ANIMAÇÃO DE CHAMADA */
+
+    @keyframes flash {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 12px 35px rgba(0,0,0,.22);
+      }
+      50% {
+        opacity: .65;
+        box-shadow: 0 0 35px rgba(217,140,168,.75);
+      }
+    }
+
+    .flash {
+      animation: flash .5s ease 3;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 850px) {
+      .tv-container {
+        width: 96vw;
+        height: 92vh;
+        gap: 12px;
+      }
+
+      .left-panel,
+      .right-panel {
+        gap: 12px;
+      }
+
+      .box {
+        padding: 15px;
+        border-width: 2px;
+      }
+
+      .box-title {
+        font-size: 2.5vw;
+      }
+
+      .history-box .box-title {
+        font-size: 2vw;
+      }
+
+      #history-list {
+        font-size: 1.8vw;
+      }
+
+      .local-number {
+        font-size: 10vw;
+      }
+
+      .patient-name {
+        font-size: 6vw;
+      }
+
+      .logo-text {
+        font-size: 3vw;
+      }
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 10px;
+      }
+
+      .tv-container {
+        flex-direction: column;
+        width: 100%;
+        height: 96vh;
+        gap: 10px;
+      }
+
+      .left-panel,
+      .right-panel {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .left-panel {
+        flex-direction: row;
+        height: 38%;
+      }
+
+      .right-panel {
+        height: 62%;
+      }
+
+      .local-box,
+      .history-box {
+        width: 50%;
+        min-width: 0;
+      }
+
+      .box {
+        padding: 12px;
+        border-width: 2px;
+      }
+
+      .box-title {
+        font-size: 3vw;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      .history-box .box-title {
+        font-size: 2.5vw;
+        margin-bottom: 12px;
+      }
+
+      #history-list {
+        font-size: 2.2vw;
+      }
+
+      #history-list li {
+        margin-bottom: 7px;
+        padding-bottom: 5px;
+      }
+
+      .local-number {
+        font-size: 15vw;
+      }
+
+      .local-type {
+        font-size: 3vw;
+      }
+
+      .patient-box {
+        flex: 3;
+      }
+
+      .patient-box .box-title {
+        font-size: 4vw;
+      }
+
+      .patient-name {
+        font-size: 9vw;
+      }
+
+      .logo-box {
+        flex: 1;
+      }
+
+      .logo-text {
+        font-size: 5vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Estrutura da tela da TV criada para exibir o local e o nome do paciente chamado -->
+<div class="tv-container">
+  <div class="left-panel">
+    <div class="box local-box">
+      <div class="box-title" id="local-tipo">GUICHÊ</div>
+      <div class="local-number" id="local-numero">--</div>
+    </div>
+    <div class="box history-box">
+      <div class="box-title">ÚLTIMAS CHAMADAS</div>
+      <ul id="history-list"></ul>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="box patient-box">
+      <div class="box-title">PACIENTE</div>
+      <div class="patient-name" id="patient-name">AGUARDANDO...</div>
+    </div>
+    <div class="box logo-box">
+      <div class="logo-text">✦ Secrets Hospital ✦</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let ultimoId = null;
+
+// Função criada para buscar a chamada atual e o histórico da TV em tempo real.
+function atualizar() {
+  fetch("/tv/chamada")
+    .then(r => r.json())
+    .then(data => {
+      const chamada = data.chamada;
+      const historico = data.historico || [];
+
+      if (chamada) {
+        document.getElementById("local-tipo").innerText = chamada.localTipo || "GUICHÊ";
+        document.getElementById("local-numero").innerText = chamada.localNumero || "--";
+        document.getElementById("patient-name").innerText = chamada.paciente || "AGUARDANDO...";
+
+        // Flash visual quando há chamada nova
+        if (chamada.id !== ultimoId) {
+          ultimoId = chamada.id;
+          const patientBox = document.querySelector(".patient-box");
+          patientBox.classList.remove("flash");
+          void patientBox.offsetWidth; // reflow
+          patientBox.classList.add("flash");
+        }
+      }
+
+      // Histórico
+      const list = document.getElementById("history-list");
+      list.innerHTML = "";
+      historico.slice(0, 4).forEach(h => {
+        const li = document.createElement("li");
+        const tipo = h.localTipo ? h.localTipo.substring(0,4) : "GUIC";
+        li.innerText = `${tipo}. ${h.localNumero} - ${h.paciente}`;
+        list.appendChild(li);
+      });
+    })
+    .catch(err => console.log("Erro ao buscar chamada:", err));
+}
+
+// Polling a cada 2 segundos
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+
+</body>
+</html>
+```

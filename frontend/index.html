@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secrets Hospital - Login</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #d98ca8;
+  --pink-dark: #b96888;
+  --pink-light: #f6dce6;
+  --pink-soft: #fff0f5;
+  --gold: #c9a66b;
+  --gold-light: #e8d2a8;
+  --black: #21171c;
+  --black-soft: #382831;
+  --white: #fffafb;
+  --cream: #faf3f4;
+  --text: #49363f;
+  --muted: #a18b94;
+  --border: #ead8df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  background: var(--white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* LAYOUT PRINCIPAL */
+
+.page-container {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* PAINEL INSTITUCIONAL */
+
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 65px 9%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(217,140,168,.20), transparent 36%),
+    radial-gradient(circle at 15% 85%, rgba(201,166,107,.10), transparent 35%),
+    linear-gradient(145deg, #49313d, #21171c 85%);
+  color: var(--white);
+}
+
+.brand-panel::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(201,166,107,.20);
+  border-radius: 50%;
+  right: -260px;
+  bottom: -200px;
+}
+
+.brand-panel::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(217,140,168,.20);
+  border-radius: 50%;
+  right: -175px;
+  bottom: -115px;
+}
+
+.brand-content,
+.brand-footer,
+.brand-top {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+/* LOGOMARCA */
+
+.brand-logo {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  color: #fff0f5;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.brand-subtitle {
+  margin-top: 7px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+/* TEXTO INSTITUCIONAL */
+
+.brand-content {
+  max-width: 540px;
+  margin: auto 0;
+  padding: 70px 0;
+}
+
+.brand-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.brand-eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.brand-content h1 {
+  margin: 25px 0 20px;
+  color: #fff0f5;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -1px;
+}
+
+.brand-content h1 span {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.brand-description {
+  max-width: 400px;
+  color: #d8c5cd;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.brand-decoration {
+  width: 85px;
+  height: 2px;
+  margin-top: 38px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.brand-footer {
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  color: #c5aeb8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* PAINEL DE LOGIN */
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 11%;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(246,220,230,.65), transparent 35%),
+    linear-gradient(145deg, #fffafb, #f8eef2);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 38px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(201,166,107,.28);
+  border-radius: 4px;
+  box-shadow: 0 18px 55px rgba(65,35,49,.09);
+  animation: appear .65s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  margin-bottom: 39px;
+}
+
+.login-header .welcome {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.login-header h2 {
+  margin: 13px 0 9px;
+  color: var(--black);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 49px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.login-header p {
+  margin: 12px 0 0;
+  color: #9b858f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* CAMPOS */
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--black-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  height: 51px;
+  padding: 0 16px;
+  background: #fffafb;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  transition: .25s ease;
+}
+
+.form-group input::placeholder {
+  color: #bbaab1;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(217,140,168,.13);
+}
+
+/* BOTÃO */
+
+.btn-submit {
+  width: 100%;
+  height: 53px;
+  margin-top: 9px;
+  background: linear-gradient(110deg, #b96888, #d98ca8);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(110deg, #382831, #60404f);
+  box-shadow: 0 8px 22px rgba(185,104,136,.22);
+  transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ERROS */
+
+.error-msg {
+  display: none;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: #fff0f0;
+  border: 1px solid #edc5c5;
+  border-radius: 3px;
+  color: #a34d5a;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* LINKS ADMINISTRATIVOS */
+
+.quick-links {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+}
+
+.quick-links span {
+  display: block;
+  margin-bottom: 12px !important;
+  color: #a18b94 !important;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.quick-links a {
+  margin: 0 7px;
+  color: var(--pink-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.quick-links a:hover {
+  color: var(--black);
+  text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+  .page-container {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    min-height: 310px;
+    padding: 35px 8%;
+  }
+
+  .brand-content {
+    padding: 45px 0;
+  }
+
+  .brand-content h1 {
+    font-size: 48px;
+  }
+
+  .brand-description {
+    max-width: 450px;
+  }
+
+  .brand-footer {
+    display: none;
+  }
+
+  .login-panel {
+    padding: 60px 8%;
+    min-height: 570px;
+  }
+
+  .login-card {
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-panel {
+    min-height: 265px;
+  }
+
+  .brand-logo {
+    width: 49px;
+    height: 49px;
+  }
+
+  .brand-name {
+    font-size: 27px;
+  }
+
+  .brand-content h1 {
+    font-size: 42px;
+  }
+
+  .login-panel {
+    padding: 48px 20px;
+  }
+
+  .login-card {
+    padding: 28px 23px;
+  }
+
+  .login-header h2 {
+    font-size: 41px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+  <!-- IDENTIDADE INSTITUCIONAL -->
+  <section class="brand-panel">
+
+    <div class="brand-top">
+
+      <svg class="brand-logo" viewBox="0 0 100 100" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5 L91 28 V72 L50 95 L9 72 V28 Z"
+          stroke="#C9A66B" stroke-width="2"/>
+
+        <path d="M50 16 L80 33 V67 L50 84 L20 67 V33 Z"
+          stroke="#D98CA8" stroke-width="1.5"/>
+
+        <path d="M43 30 H57 V43 H70 V57 H57 V70 H43 V57 H30 V43 H43 Z"
+          fill="#C9A66B"/>
+      </svg>
+
+      <div>
+        <div class="brand-name">SECRETS HOSPITAL</div>
+        <div class="brand-subtitle">CUIDADO QUE REVELA O MELHOR DE VOCÊ</div>
+      </div>
+
+    </div>
+
+    <div class="brand-content">
+
+      <div class="brand-eyebrow">
+        Gestão e cuidado
+      </div>
+
+      <h1>
+        Cuidado que<br>
+        revela o <span>melhor de você.</span>
+      </h1>
+
+      <p class="brand-description">
+        Tecnologia, organização e excelência no atendimento.
+        Uma gestão integrada para oferecer cuidado com
+        responsabilidade, acolhimento e qualidade.
+      </p>
+
+      <div class="brand-decoration"></div>
+
+    </div>
+
+    <div class="brand-footer">
+      SECRETS HOSPITAL &nbsp; | &nbsp; SISTEMA INTEGRADO DE GESTÃO
+    </div>
+
+  </section>
+
+  <!-- ÁREA DE ACESSO -->
+  <main class="login-panel">
+
+    <div class="login-card">
+
+      <div class="login-header">
+        <div class="welcome">Área de acesso</div>
+
+        <h2>Bem-vindo.</h2>
+
+        <p>Acesse com suas credenciais do setor.</p>
+      </div>
+
+      <div id="msgErro" class="error-msg"></div>
+
+      <form onsubmit="login(event)">
+
+        <div class="form-group">
+          <label for="usuario">Usuário / Login</label>
+          <input id="usuario"
+            placeholder="Ex: admin, medico, triagem..."
+            required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password"
+            placeholder="Sua senha de acesso"
+            required>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnEntrar">
+          Entrar no Sistema
+        </button>
+
+      </form>
+
+      <div class="quick-links">
+        <span style="color:#94a3b8; display:block; margin-bottom: 6px;">
+          Acesso Rápido de Gestão:
+        </span>
+
+        <a href="admin.html">Painel Admin</a> •
+        <a href="tv.html" target="_blank">Painel TV</a>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+function login(e) {
+  if (e) e.preventDefault();
+  const erroDiv = document.getElementById("msgErro");
+  const btn = document.getElementById("btnEntrar");
+  erroDiv.style.display = "none";
+  btn.disabled = true;
+  btn.innerText = "Verificando...";
+
+  fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
+    })
+  })
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok || data.erro) {
+      throw new Error(data.erro || "Credenciais inválidas");
+    }
+    return data;
+  })
+  .then(data => {
+    // Salva sessão local para identificação
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+
+    const rotas = {
+      admin: "admin.html",
+      atendimento: "atendimento.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      medicacoes: "medicacoes.html",
+      almoxarifado: "almoxarifado.html",
+      tv: "tv.html"
+    };
+
+    if (rotas[data.tipo]) {
+      location.href = rotas[data.tipo];
+    } else {
+      location.href = data.tipo + ".html";
+    }
+  })
+  .catch(err => {
+    erroDiv.innerText = err.message || "Usuário ou senha inválidos!";
+    erroDiv.style.display = "block";
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "Entrar no Sistema";
+  });
+}
+
+// Atalho secreto: Ctrl + Alt + A redireciona para admin2.html
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin2.html";
+  }
+});
+</script>
+
+</body>
+</html>

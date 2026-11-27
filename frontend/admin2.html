@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Secrets Hospital</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+    :root {
+      --navy: #171316;
+      --navy-deep: #100d0f;
+      --navy-light: #38232e;
+      --teal: #d94f83;
+      --teal-light: #ffe0eb;
+      --gold: #c9a45c;
+      --background: #ffe5ef;
+      --surface: #fffafd;
+      --text: #30242a;
+      --muted: #927d85;
+      --border: #f0bfd2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 24px;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,153,190,.42), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(232,166,190,.35), transparent 38%),
+        linear-gradient(135deg, #ffe0eb 0%, #f8c5d8 48%, #fff0f5 100%);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .container { width: 100%; max-width: 1050px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 40px; padding: 18px 22px;
+      background: rgba(255,249,252,.94);
+      border: 1px solid rgba(201,164,92,.6); border-radius: 13px;
+      box-shadow: 0 10px 30px rgba(67,35,48,.08);
+    }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-logo {
+      width: 47px; height: 47px; flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(201,164,92,.2));
+    }
+    .brand-name {
+      color: var(--navy); font-family: 'Cormorant Garamond', serif;
+      font-size: 27px; font-weight: 700; letter-spacing: 2px;
+    }
+    .brand-subtitle {
+      color: #c63f75; font-size: 9px; font-weight: 700; letter-spacing: 1.3px;
+    }
+
+    .navigation { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn-back, .btn-almoxarifado {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 17px; border-radius: 7px;
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: .2s ease;
+    }
+    .btn-back {
+      color: var(--navy); background: #fff; border: 1px solid var(--border);
+    }
+    .btn-back:hover {
+      background: #ffeaf1; border-color: var(--gold); transform: translateY(-1px);
+    }
+    .btn-almoxarifado {
+      background: var(--navy); color: #fff8fa; border: 1px solid var(--gold);
+      box-shadow: 0 5px 14px rgba(23,19,22,.12);
+    }
+    .btn-almoxarifado:hover {
+      background: #a83f6a; border-color: #dfc17f; transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(23,19,22,.16);
+    }
+
+    .page-heading { margin-bottom: 30px; padding: 8px 2px; }
+    .eyebrow {
+      color: #c63f75; font-size: 10px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+    }
+    .page-heading h1 {
+      margin: 9px 0 5px; color: var(--navy);
+      font-family: 'Cormorant Garamond', serif; font-size: 46px;
+      font-weight: 700; line-height: 1.1; letter-spacing: .3px;
+    }
+    .page-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .content-grid {
+      display: grid; grid-template-columns: .9fr 1.1fr;
+      gap: 25px; align-items: start;
+    }
+    .panel {
+      padding: 29px; background: rgba(255,250,253,.96);
+      border: 1px solid rgba(201,164,92,.5); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(70,35,49,.08);
+      position: relative; overflow: hidden;
+    }
+    .panel::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #e88bab, #c9a45c, #e88bab);
+    }
+    .panel-header {
+      display: flex; align-items: center; gap: 13px; margin-bottom: 26px;
+    }
+    .panel-icon {
+      width: 43px; height: 43px; display: flex; align-items: center;
+      justify-content: center; background: linear-gradient(145deg,#ffe3ed,#f6bfd3);
+      border: 1px solid rgba(201,164,92,.55); border-radius: 10px;
+      color: #b63e70; font-size: 19px;
+    }
+    .panel-header h2 {
+      margin: 0; color: var(--navy);
+      font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700;
+    }
+    .panel-header p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+
+    #formUsuario { display: flex; flex-direction: column; gap: 17px; }
+    #formUsuario input, #formUsuario select {
+      width: 100%; height: 48px; padding: 0 14px; background: #fff0f5;
+      border: 1px solid #edc4d4; border-radius: 7px; color: var(--text);
+      font-family: 'Montserrat', sans-serif; font-size: 13px; transition: .2s ease;
+    }
+    #formUsuario input::placeholder { color: #ad9aa1; }
+    #formUsuario input:focus, #formUsuario select:focus {
+      outline: none; border-color: #d94f83; background: #fff;
+      box-shadow: 0 0 0 3px rgba(217,79,131,.16);
+    }
+    #formUsuario select { cursor: pointer; }
+    #formUsuario button {
+      width: 100%; height: 49px; margin-top: 5px;
+      background: linear-gradient(110deg,#171316,#382630); color: #fff8fa;
+      border: 1px solid var(--gold); border-radius: 7px;
+      font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer;
+      transition: .2s ease; box-shadow: 0 6px 15px rgba(23,19,22,.13);
+    }
+    #formUsuario button:hover {
+      background: linear-gradient(110deg,#c94378,#e77fa5);
+      border-color: #d8b66f; box-shadow: 0 7px 18px rgba(169,95,124,.2);
+      transform: translateY(-1px);
+    }
+
+    .users-heading {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 23px;
+    }
+    .users-heading h3 {
+      margin: 0; color: var(--navy);
+      font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;
+    }
+    .users-label {
+      padding: 6px 11px; background: #ffe0eb; color: #a83f6a;
+      border: 1px solid rgba(201,164,92,.5); border-radius: 20px;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    #listaUsuarios { display: flex; flex-direction: column; gap: 11px; }
+    #listaUsuarios .card {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+      padding: 17px 16px; background: linear-gradient(110deg,#ffeaf1,#fffafd);
+      border: 1px solid #eed2de; border-left: 3px solid var(--gold);
+      border-radius: 8px; color: var(--text); font-size: 12px; line-height: 1.8;
+      box-shadow: 0 4px 12px rgba(70,35,49,.035);
+    }
+    #listaUsuarios .card b { color: #b63e70; font-weight: 700; }
+
+    .footer {
+      margin-top: 35px; padding-top: 20px; border-top: 1px solid #e8c4d2;
+      color: #a18d95; font-size: 9px; font-weight: 600;
+      letter-spacing: 1.2px; text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 25px 17px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .page-heading h1 { font-size: 38px; }
+      .topbar { margin-bottom: 32px; }
+      .panel { padding: 23px 19px; }
+    }
+    @media (max-width: 420px) {
+      .navigation { width: 100%; }
+      .navigation a, .navigation button {
+        flex: 1; font-size: 11px; padding: 10px;
+      }
+      .brand-name { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="topbar">
+
+      <div class="brand">
+
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 5 L91 28 V72 L50 95 L9 72 V28 Z"
+            stroke="#C9A45C" stroke-width="2"/>
+          <path d="M50 16 L80 33 V67 L50 84 L20 67 V33 Z"
+            stroke="#D94F83" stroke-width="1.5"/>
+          <path d="M43 30 H57 V43 H70 V57 H57 V70 H43 V57 H30 V43 H43 Z"
+            fill="#D94F83"/>
+        </svg>
+
+        <div>
+          <div class="brand-name">SECRETS HOSPITAL</div>
+          <div class="brand-subtitle">Cuidado que revela o melhor de você</div>
+        </div>
+
+      </div>
+
+      <nav class="navigation">
+
+        <a href="index.html" class="btn-back">
+          ← Voltar para o Login
+        </a>
+
+        <button type="button" class="btn-almoxarifado"
+          onclick="window.location.href='almoxarifado.html'">
+          📦 Acessar Almoxarifado
+        </button>
+
+      </nav>
+
+    </header>
+
+    <section class="page-heading">
+      <div class="eyebrow">Administração do sistema</div>
+      <h1>Gestão de usuários</h1>
+      <p>Gerencie os acessos e os setores da equipe hospitalar.</p>
+    </section>
+
+    <main class="content-grid">
+
+      <section class="panel">
+
+        <div class="panel-header">
+          <div class="panel-icon">♙</div>
+          <div>
+            <h2>Cadastrar usuário</h2>
+            <p>Preencha os dados de acesso do colaborador.</p>
+          </div>
+        </div>
+
+        <form id="formUsuario">
+
+          <input type="text" id="usuario"
+            placeholder="Nome de Usuário (Login)" required>
+
+          <input type="password" id="senha"
+            placeholder="Senha" required>
+
+          <select id="tipo" required>
+            <option value="">Selecione o Setor</option>
+            <option value="atendimento">Atendimento</option>
+            <option value="triagem">Triagem</option>
+            <option value="medico">Médico</option>
+            <option value="almoxarifado">Almoxarifado</option>
+          </select>
+
+          <button type="submit">Cadastrar Usuário</button>
+
+        </form>
+
+      </section>
+
+      <section class="panel">
+
+        <div class="users-heading">
+          <div>
+            <h3>Usuários cadastrados</h3>
+          </div>
+
+          <span class="users-label">Equipe</span>
+        </div>
+
+        <div id="listaUsuarios"></div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      SECRETS HOSPITAL &nbsp; | &nbsp; CUIDADO, ELEGÂNCIA E EXCELÊNCIA
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("formUsuario").addEventListener
+      ("submit",
+        function (e) {
+          e.preventDefault();
+
+          const usuario = document.getElementById("usuario").value;
+          const senha = document.getElementById("senha").value;
+          const tipo = document.getElementById("tipo").value;
+
+          fetch("/usuarios", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ usuario, senha, tipo })
+          })
+            .then(res => res.json())
+            .then(dados => {
+              if (dados.erro) {
+                alert("Erro: " + dados.erro);
+              } else {
+                alert("Usuário cadastrado com sucesso!");
+                document.getElementById("formUsuario").reset();
+                carregarUsuarios();
+              }
+            });
+        });
+
+    function carregarUsuarios() {
+      fetch("/usuarios")
+        .then(res => res.json())
+        .then(usuarios => {
+          const div = document.getElementById
+            ("listaUsuarios");
+          div.innerHTML = "";
+
+          usuarios.forEach(u => {
+            div.innerHTML += `
+            <div class="card">
+              <b>Usuário:</b> ${u.usuario} |
+               <b>Setor:</b> ${u.tipo}
+            </div>
+          `;
+          });
+        });
+    }
+
+    carregarUsuarios();
+  </script>
+
+</body>
+</html>
